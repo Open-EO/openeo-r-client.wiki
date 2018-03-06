@@ -7,8 +7,8 @@
 
 | Backend Endpoint                                            | R Client Function | Wrapper Function   | supported |
 |-------------------------------------------------------------|-------------------|--------------------|:---------:|
-| [GET] /capabilities                                         | capabilities      | capabilities       | <li>- [x] </li> |
-| [GET] /capabilities/output_formats                          | formats           | formats            | <li>- [x] </li> |
+| [GET] /capabilities                                         | capabilities      | listCapabilities       | <li>- [x] </li> |
+| [GET] /capabilities/output_formats                          | formats           | listFormats            | <li>- [x] </li> |
 | [GET] /capabilities/services                                | services          | services           | <li>- [x] </li> |
 | [GET] /data                                                 | listData          | listCollection     | <li>- [x] </li> |
 | [GET] /data/opensearch                                      |                   |                    | <li>- [ ] </li> |
