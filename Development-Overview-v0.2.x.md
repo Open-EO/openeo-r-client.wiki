@@ -13,7 +13,7 @@
 | [GET] /data                                                 | listData          | listCollection     | <li>- [x] </li> |
 | [GET] /data/opensearch                                      |                   |                    | <li>- [ ] </li> |
 | [GET] /data/{product_id}                                    | describeProduct   | describeCollection | <li>- [x] </li> |
-| [GET] /processes                                            | listProcesses     | listPorcesses      | <li>- [x] </li> |
+| [GET] /processes                                            | listProcesses     | listProcesses      | <li>- [x] </li> |
 | [GET] /processes/opensearch                                 |                   |                    | <li>- [ ] </li> |
 | [GET] /processes/{process_id}                               | describeProcess   | describeProcess    | <li>- [x] </li> |
 | [GET] /udf_runtimes                                         | udf_runtimes      | udfRuntimes        | <li>- [x] </li> |
