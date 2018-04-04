@@ -75,7 +75,7 @@ The above mentioned task creation would look like the following when using the P
 ```R
 pgb = pgb(con)
 
-task.alternative = collection("sentinel2_subset") %>% 
+task.alternative = collection("sentinel2_subset", id_name="product_id") %>% 
   pgb$filter_daterange(from = "2017-04-01",to = "2017-05-01") %>%
   pgb$calculate_ndvi(nir = 8,red = 4) %>%
   pgb$find_min()
@@ -94,7 +94,7 @@ taskToJSON(task.alternative)
           "process_id": "filter_daterange",
           "args": {
             "imagery": {
-              "collection_id": "sentinel2_subset"
+              "product_id": "sentinel2_subset"
             },
             "from": "2017-04-01",
             "to": "2017-05-01"
