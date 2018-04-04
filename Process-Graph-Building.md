@@ -1,4 +1,3 @@
-# Process Graph Building
 As with client version 0.2.1 onwards we will introduce a small quality of life hack - the ProcessGraphBuilder. It is designed to make life easier in R when creating the process graph description for a particular back-end.
 
 ## The old way
@@ -37,6 +36,33 @@ task = collection("sentinel2_subset", id_name="product_id") %>%
   process("filter_daterange",prior.name = "imagery", from="2017-04-01", to="2017-05-01") %>% 
   process("calculate_ndvi",prior.name = "imagery", nir=8,red=4) %>% 
   process("find_min",prior.name = "imagery")
+
+taskToJSON(task)
+```
+
+```JSON
+{
+  "process_id": "find_min",
+  "args": {
+    "imagery": {
+      "process_id": "calculate_ndvi",
+      "args": {
+        "imagery": {
+          "process_id": "filter_daterange",
+          "args": {
+            "imagery": {
+              "product_id": "sentinel2_subset"
+            },
+            "from": "2017-04-01",
+            "to": "2017-05-01"
+          }
+        },
+        "nir": 8,
+        "red": 4
+      }
+    }
+  }
+} 
 ```
 
 You can still do it this way. But if you use a R development environment that supports autocompletion, then the new way is your way to go.
@@ -53,4 +79,31 @@ task.alternative = collection("sentinel2_subset") %>%
   pgb$filter_daterange(from = "2017-04-01",to = "2017-05-01") %>%
   pgb$calculate_ndvi(nir = 8,red = 4) %>%
   pgb$find_min()
+
+taskToJSON(task.alternative)
+```
+
+```JSON
+{
+  "process_id": "find_min",
+  "args": {
+    "imagery": {
+      "process_id": "calculate_ndvi",
+      "args": {
+        "imagery": {
+          "process_id": "filter_daterange",
+          "args": {
+            "imagery": {
+              "collection_id": "sentinel2_subset"
+            },
+            "from": "2017-04-01",
+            "to": "2017-05-01"
+          }
+        },
+        "nir": 8,
+        "red": 4
+      }
+    }
+  }
+} 
 ```
