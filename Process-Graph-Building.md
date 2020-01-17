@@ -278,8 +278,9 @@ graph
 
 ### Callbacks
 
-Strictly speaking *callbacks* are nothing else than process graphs. However, *callbacks* differ in terms of data injection. On the back-end data is pushed into the corresponding entry process that claims to receive a *callback parameter* (or in the R client terminology a *callback value*), whereas the usualprocess graph loads loads the data via an dedicated process like `load_collection` and the process results are passed on.
+Strictly speaking *callbacks* are nothing else than sub process graphs. However, *callbacks* differ in terms of data injection. On the back-end data is pushed into the corresponding entry process that claims to receive a *callback parameter* (or in the R client terminology a *callback value*), whereas the usualprocess graph loads loads the data via an dedicated process like `load_collection` and the process results are passed on. Those *callback parameter* are usually vectors or two single values. 
 
+The following code snippet shows data injected to the main process graph, e.g. loading a data collection.
 ``` r
 load_collection = graph$load_collection(id = graph$data$`COPERNICUS/S2`,
                               spatial_extent = list(west=-2.7634,south=43.0408,east=-1.121,north=43.8385),
@@ -308,6 +309,7 @@ jsonlite::toJSON(load_collection$serialize(),auto_unbox = TRUE,pretty=TRUE)
     ##   }
     ## }
 
+The next two snippets show the two types of *callback parameter* - first the array input, second two values as input.
 ``` r
 cb_graph$data
 ```
@@ -325,8 +327,13 @@ cb2_graph$data
     ## {
     ##   "from_argument": "x"
     ## }
+    ## $y
+    ## {
+    ##   "from_argument": "y"
+    ## }
 
-The argument that receives the callback also offers different callback parameters which you can choose as data source in the callback graph.
+The *callback parameter* can be thought of the signature of the callback function - meaning if we have a single `data` object as callback parameter we can assume in almost all cases that the data type is an array / vector. 
+The callback handling definition is under development right now (> v0.5). So in the future the callback creation becomes as easy as defining a function in R. The `openeo` package will do the transformation into a valid process graph internally.
 
 ### Data
 
