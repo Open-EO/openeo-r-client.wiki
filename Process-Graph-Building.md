@@ -163,11 +163,11 @@ result = p$save_result(data=apply_linear_transform,format="PNG")
 Currently the `ProcessNode` objects form up the process graph. If you want to create a `Graph` object as in for versions < v0.6.0, you can use a coerce function for this.
 
 ``` r
-graph = as(result,"Graph")
+graph = as(result,"Process")
 graph
 ```
 
-    ## {
+    ## { "process_graph": {
     ##   "load_collection_VPLSB6289N": {
     ##     "process_id": "load_collection",
     ##     "arguments": {
@@ -372,7 +372,7 @@ graph
     ##     },
     ##     "result": true
     ##   }
-    ## }
+    ## }}
  
 ### Callbacks
 
