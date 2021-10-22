@@ -545,7 +545,7 @@ p$reduce
     ##     return(node)
     ## }
     ## <bytecode: 0x0000000024d430f0>
-## <environment: 0x0000000023ab4cc0>
+    ## <environment: 0x0000000023ab4cc0>
 
 ### Variables
 
