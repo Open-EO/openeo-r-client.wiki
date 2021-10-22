@@ -160,7 +160,7 @@ At the end we save the result as PNG file.
 result = p$save_result(data=apply_linear_transform,format="PNG")
 ```
 
-Currently the `ProcessNode` objects form up the process graph. If you want to create a `Graph` object as in for versions < v0.6.0, you can use a coerce function for this.
+Currently the `ProcessNode` objects form up the process graph. If you want to copy and paste the `Process` into another client you can use the coerce function for this.
 
 ``` r
 graph = as(result,"Process")
