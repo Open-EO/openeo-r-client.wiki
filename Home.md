@@ -11,6 +11,6 @@ Project README
 
 Some more insides on how to build process graphs with the OpenEO R client.
 
-## [Development CHANGELOG](https://github.com/Open-EO/openeo-r-client/blob/develop/CHANGELOG.md)
+## [Development NEWS](https://github.com/Open-EO/openeo-r-client/blob/develop/NEWS.md)
 
-The logged changes in the different versions. Also unreleased changes are listed. The link refers to CHANGELOG.md on the develop branch.
+The logged changes in the different versions. Also unreleased changes are listed. The link refers to NEWS.md on the develop branch.
